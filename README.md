@@ -41,6 +41,9 @@ $overview->getTotals()->getPurchases();
 adds `getAccounts()` and `getTopCategories()`, and item names and categories. Upgrading from 1.x: pass
 `$account->token` to `forAccount()` and read `getFilters()->getAccountToken()` instead of `getAccountId()`.
 
+**v2.10** adds `getSidebarMenuClicks()`: taps on the website sidebar menu items per item, over the period and on
+its last day (the livesite «Бічне меню» builder shows both).
+
 **v2.9** adds `getQrScans()`: scans of the app QR codes (client-web `/app?src=<placement>`) per src, phone platform
 and day — store redirects (App Store / Google Play), apps page views and the store buttons tapped there. Installs from
 a QR code are in Play Console / App Store Connect, campaign = src.

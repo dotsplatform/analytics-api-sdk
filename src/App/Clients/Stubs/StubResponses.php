@@ -319,6 +319,22 @@ final class StubResponses
     }
 
     /**
+     * Sidebar menu taps over 30 days: «Кешбек» most tapped, 4 taps on the last day.
+     *
+     * @return array<string, mixed>
+     */
+    public static function sidebarMenuClicks(StatsRequestDTO $request): array
+    {
+        return [
+            'filters' => self::filters($request),
+            'items' => [
+                ['item_id' => 'cashback', 'clicks' => 24, 'sessions' => 20, 'last_day_clicks' => 4],
+                ['item_id' => 'home', 'clicks' => 12, 'sessions' => 12, 'last_day_clicks' => 0],
+            ],
+        ];
+    }
+
+    /**
      * QR scans over two days: 30 scans (12 to the App Store, 10 to Google Play, 8 apps page views) and 5 store
      * buttons tapped on the apps page, from two placements.
      *
