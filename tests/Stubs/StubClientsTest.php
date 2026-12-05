@@ -54,6 +54,7 @@ class StubClientsTest extends TestCase
         $this->assertSame(24, $stats->getInstalls($request)->getInstalls());
         $this->assertSame(27, $stats->getPushStats($request)->getTotal()->getOpened());
         $this->assertSame(30, $stats->getQrScans($request)->getTotals()->getScans());
+        $this->assertSame(24, $stats->getSidebarMenuClicks($request)->getItems()[0]->getClicks());
         $this->assertSame(140, $stats->getSessionDuration($request)->getRows()[2]->getSessions());
         $this->assertSame(8, $stats->getItemFunnel($request)->getItems()[1]->getCounts()->getOrdersAllChannels());
         $this->assertSame('abc', $stats->getItemDaily($request, 'ABC')->getItemId());
@@ -121,6 +122,7 @@ class StubClientsTest extends TestCase
         yield 'installs' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getInstalls($request)];
         yield 'push' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getPushStats($request)];
         yield 'qr scans' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getQrScans($request)];
+        yield 'sidebar menu clicks' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getSidebarMenuClicks($request)];
         yield 'session duration' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getSessionDuration($request)];
         yield 'item funnel' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getItemFunnel($request)];
         yield 'item daily' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getItemDaily($request, 'dish')];

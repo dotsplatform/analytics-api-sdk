@@ -576,6 +576,22 @@ class StatsHttpClientTest extends HttpClientTestCase
         $this->assertSame(30, $installs->getDays()[1]->getUpdates());
     }
 
+    public function testReadsSidebarMenuClicks(): void
+    {
+        $request = $this->makeRequest();
+        $this->queueJsonResponse(StubResponses::sidebarMenuClicks($request));
+
+        $clicks = $this->makeClient()->stats()->getSidebarMenuClicks($request);
+
+        $this->assertLastRequest('GET', self::ACCOUNT_PATH.'sidebar-menu-clicks');
+        $this->assertFalse($clicks->isEmpty());
+        $this->assertSame('cashback', $clicks->getItems()[0]->getItemId());
+        $this->assertSame(24, $clicks->getItems()[0]->getClicks());
+        $this->assertSame(20, $clicks->getItems()[0]->getSessions());
+        $this->assertSame(4, $clicks->getItems()[0]->getLastDayClicks());
+        $this->assertSame(0, $clicks->getItems()[1]->getLastDayClicks());
+    }
+
     public function testReadsQrScans(): void
     {
         $request = $this->makeRequest();

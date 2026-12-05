@@ -33,6 +33,7 @@ use Dotsplatform\AnalyticsApi\DTO\Pages\TopPagesDTO;
 use Dotsplatform\AnalyticsApi\DTO\Platforms\PlatformBreakdownDTO;
 use Dotsplatform\AnalyticsApi\DTO\Push\PushStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\QrScans\QrScansDTO;
+use Dotsplatform\AnalyticsApi\DTO\SidebarMenu\SidebarMenuClicksDTO;
 use Dotsplatform\AnalyticsApi\DTO\Requests\StatsRequestDTO;
 use Dotsplatform\AnalyticsApi\DTO\Retention\RetentionDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sessions\SessionDurationDTO;
@@ -134,6 +135,12 @@ interface StatsClient
      * platform matches the phone of the scan (ios, android); the limit caps the sources list.
      */
     public function getQrScans(StatsRequestDTO $request): QrScansDTO;
+
+    /**
+     * GET sidebar-menu-clicks: taps on the website sidebar menu items (DEV-19085) per item — the period and its last
+     * day (date_to). The request platform and limit are not used.
+     */
+    public function getSidebarMenuClicks(StatsRequestDTO $request): SidebarMenuClicksDTO;
 
     /**
      * GET session-duration: average session duration and duration buckets per platform, the "all" row last.
