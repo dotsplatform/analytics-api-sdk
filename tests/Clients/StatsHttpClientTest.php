@@ -576,6 +576,56 @@ class StatsHttpClientTest extends HttpClientTestCase
         $this->assertSame(30, $installs->getDays()[1]->getUpdates());
     }
 
+    public function testReadsPhotoTestStats(): void
+    {
+        $this->queueJsonResponse(StubResponses::photoTestStats());
+
+        $stats = $this->makeClient()->stats()->getPhotoTestStats(StubResponses::ACCOUNT_TOKEN, strtoupper(StubResponses::PHOTO_TEST_ID), '2026-11-02', '2026-11-08');
+
+        $this->assertLastRequest('GET', self::ACCOUNT_PATH.'photo-tests/'.StubResponses::PHOTO_TEST_ID.'/stats');
+        $this->assertSame(['date_from' => '2026-11-02', 'date_to' => '2026-11-08'], $this->getLastRequestQuery());
+        $this->assertFalse($stats->isEmpty());
+        $this->assertCount(2, $stats->getVariants());
+        $this->assertSame(StubResponses::PHOTO_VARIANT_A, $stats->getVariants()[0]->getVariantId());
+        $this->assertSame(1200, $stats->getVariants()[0]->getImpressions());
+        $this->assertSame(300, $stats->getVariants()[0]->getImpressionSessions());
+        $this->assertSame(90, $stats->getVariants()[0]->getClicks());
+        $this->assertSame(70, $stats->getVariants()[0]->getClickSessions());
+        $this->assertSame(30, $stats->getVariants()[0]->getAddToCart());
+        $this->assertSame(25, $stats->getVariants()[0]->getAddSessions());
+        $this->assertSame(33, $stats->findVariant(strtoupper(StubResponses::PHOTO_VARIANT_B))?->getAddSessions());
+        $this->assertNull($stats->findVariant('0193a1b2-0000-7000-8000-00000000000c'));
+        $this->assertCount(4, $stats->getItems());
+        $this->assertSame(StubResponses::PHOTO_TEST_ITEM_1, $stats->getItems()[1]->getItemId());
+        $this->assertSame(StubResponses::PHOTO_VARIANT_B, $stats->getItems()[1]->getVariantId());
+        $this->assertSame(680, $stats->getItems()[1]->getImpressions());
+        $this->assertSame(72, $stats->getItems()[1]->getClicks());
+        $this->assertSame(25, $stats->getItems()[1]->getAddToCart());
+        $this->assertCount(4, $stats->getSurfaces());
+        $this->assertSame(StubResponses::PHOTO_VARIANT_A, $stats->getSurfaces()[1]->getVariantId());
+        $this->assertSame('search', $stats->getSurfaces()[1]->getSurface());
+        $this->assertSame(200, $stats->getSurfaces()[1]->getImpressions());
+        $this->assertSame(60, $stats->getSurfaces()[1]->getImpressionSessions());
+    }
+
+    public function testReadsAPhotoTestWithoutEvents(): void
+    {
+        $this->queueJsonResponse(['variants' => [], 'items' => [], 'surfaces' => []]);
+
+        $stats = $this->makeClient()->stats()->getPhotoTestStats(StubResponses::ACCOUNT_TOKEN, StubResponses::PHOTO_TEST_ID, '2026-11-02', '2026-11-08');
+
+        $this->assertTrue($stats->isEmpty());
+        $this->assertSame([], $stats->getItems());
+        $this->assertSame([], $stats->getSurfaces());
+    }
+
+    public function testRefusesAPhotoTestIdThatIsNotAUuidBeforeHttp(): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        $this->makeClient()->stats()->getPhotoTestStats(StubResponses::ACCOUNT_TOKEN, '../items', '2026-11-02', '2026-11-08');
+    }
+
     public function testReadsSidebarMenuClicks(): void
     {
         $request = $this->makeRequest();

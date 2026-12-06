@@ -29,13 +29,14 @@ use Dotsplatform\AnalyticsApi\DTO\Items\ItemFunnelDTO;
 use Dotsplatform\AnalyticsApi\DTO\Items\TopItemsDTO;
 use Dotsplatform\AnalyticsApi\DTO\Overview\AccountOverviewDTO;
 use Dotsplatform\AnalyticsApi\DTO\Pages\TopPagesDTO;
+use Dotsplatform\AnalyticsApi\DTO\PhotoTests\PhotoTestStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\Platforms\PlatformBreakdownDTO;
 use Dotsplatform\AnalyticsApi\DTO\Push\PushStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\QrScans\QrScansDTO;
-use Dotsplatform\AnalyticsApi\DTO\SidebarMenu\SidebarMenuClicksDTO;
 use Dotsplatform\AnalyticsApi\DTO\Requests\StatsRequestDTO;
 use Dotsplatform\AnalyticsApi\DTO\Retention\RetentionDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sessions\SessionDurationDTO;
+use Dotsplatform\AnalyticsApi\DTO\SidebarMenu\SidebarMenuClicksDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sources\SourcesDTO;
 use Dotsplatform\AnalyticsApi\Enums\FunnelChannel;
 use Dotsplatform\AnalyticsApi\Enums\HeatmapMetric;
@@ -144,6 +145,11 @@ class FailStatsStubClient implements StatsClient
     }
 
     public function getConversion(StatsRequestDTO $request, string $group = ConversionDTO::GROUP_DAY): ConversionDTO
+    {
+        throw StubFailure::make();
+    }
+
+    public function getPhotoTestStats(string $account, string $testId, string $from, string $to): PhotoTestStatsDTO
     {
         throw StubFailure::make();
     }

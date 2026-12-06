@@ -27,13 +27,14 @@ use Dotsplatform\AnalyticsApi\DTO\Items\ItemFunnelDTO;
 use Dotsplatform\AnalyticsApi\DTO\Items\TopItemsDTO;
 use Dotsplatform\AnalyticsApi\DTO\Overview\AccountOverviewDTO;
 use Dotsplatform\AnalyticsApi\DTO\Pages\TopPagesDTO;
+use Dotsplatform\AnalyticsApi\DTO\PhotoTests\PhotoTestStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\Platforms\PlatformBreakdownDTO;
 use Dotsplatform\AnalyticsApi\DTO\Push\PushStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\QrScans\QrScansDTO;
-use Dotsplatform\AnalyticsApi\DTO\SidebarMenu\SidebarMenuClicksDTO;
 use Dotsplatform\AnalyticsApi\DTO\Requests\StatsRequestDTO;
 use Dotsplatform\AnalyticsApi\DTO\Retention\RetentionDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sessions\SessionDurationDTO;
+use Dotsplatform\AnalyticsApi\DTO\SidebarMenu\SidebarMenuClicksDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sources\SourcesDTO;
 use Dotsplatform\AnalyticsApi\Enums\FunnelChannel;
 use Dotsplatform\AnalyticsApi\Enums\HeatmapMetric;
@@ -88,6 +89,8 @@ class StatsHttpClient implements StatsClient
     private const string ITEM_DAILY_URL_TEMPLATE = 'api/v1/accounts/%s/items/%s/daily';
 
     private const string CONVERSION_URL_TEMPLATE = 'api/v1/accounts/%s/conversion';
+
+    private const string PHOTO_TEST_STATS_URL_TEMPLATE = 'api/v1/accounts/%s/photo-tests/%s/stats';
 
     public function __construct(
         private readonly AnalyticsHttpTransport $transport,
@@ -262,6 +265,18 @@ class StatsHttpClient implements StatsClient
         $response = $this->transport->getJson($this->buildPath(self::RETENTION_URL_TEMPLATE, $request), $query);
 
         return RetentionDTO::fromResponse($response);
+    }
+
+    public function getPhotoTestStats(string $account, string $testId, string $from, string $to): PhotoTestStatsDTO
+    {
+        if (preg_match(self::UUID_PATTERN, $testId) !== 1) {
+            throw new InvalidArgumentException(sprintf('A photo test id must be a uuid (livesite photo test token), "%s" given.', $testId));
+        }
+
+        $path = $this->transport->buildPath(self::PHOTO_TEST_STATS_URL_TEMPLATE, strtolower($account), strtolower($testId));
+        $response = $this->transport->getJson($path, ['date_from' => $from, 'date_to' => $to]);
+
+        return PhotoTestStatsDTO::fromResponse($response);
     }
 
     /**

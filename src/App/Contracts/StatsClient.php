@@ -30,13 +30,14 @@ use Dotsplatform\AnalyticsApi\DTO\Items\ItemFunnelDTO;
 use Dotsplatform\AnalyticsApi\DTO\Items\TopItemsDTO;
 use Dotsplatform\AnalyticsApi\DTO\Overview\AccountOverviewDTO;
 use Dotsplatform\AnalyticsApi\DTO\Pages\TopPagesDTO;
+use Dotsplatform\AnalyticsApi\DTO\PhotoTests\PhotoTestStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\Platforms\PlatformBreakdownDTO;
 use Dotsplatform\AnalyticsApi\DTO\Push\PushStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\QrScans\QrScansDTO;
-use Dotsplatform\AnalyticsApi\DTO\SidebarMenu\SidebarMenuClicksDTO;
 use Dotsplatform\AnalyticsApi\DTO\Requests\StatsRequestDTO;
 use Dotsplatform\AnalyticsApi\DTO\Retention\RetentionDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sessions\SessionDurationDTO;
+use Dotsplatform\AnalyticsApi\DTO\SidebarMenu\SidebarMenuClicksDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sources\SourcesDTO;
 use Dotsplatform\AnalyticsApi\Enums\FunnelChannel;
 use Dotsplatform\AnalyticsApi\Enums\HeatmapMetric;
@@ -172,6 +173,16 @@ interface StatsClient
      * period and of the period before it, and hints. The request platform and limit are not used.
      */
     public function getConversion(StatsRequestDTO $request, string $group = ConversionDTO::GROUP_DAY): ConversionDTO;
+
+    /**
+     * GET photo-tests/{test}/stats (DEV-19095): one photo A/B test of one account — impressions, clicks and adds to
+     * cart with their session-days per variant, and per item and variant. $account = livesite account token (not "all"),
+     * $testId = livesite photo test token (uuid), $from / $to = Kyiv days (Y-m-d, both included, at most 366 days),
+     * sent as the date_from / date_to query parameters like every other Read API endpoint.
+     *
+     * @throws InvalidArgumentException when $testId is not a uuid
+     */
+    public function getPhotoTestStats(string $account, string $testId, string $from, string $to): PhotoTestStatsDTO;
 
     /**
      * GET retention: a cohort table of the view. The request period and limit are not used; the platform applies
