@@ -61,6 +61,8 @@ class StubClientsTest extends TestCase
         $this->assertSame(0.5, $stats->getConversion($request)->getTotal('web')?->getCheckoutToOrderRate());
         $this->assertSame('month', $stats->getConversion($request, 'month')->getGroup());
         $this->assertSame(['M1', 'M2', 'M3'], $stats->getRetention($request)->getOffsets());
+        $this->assertSame(95, $stats->getPhotoTestStats(StubResponses::ACCOUNT_TOKEN, StubResponses::PHOTO_TEST_ID, '2026-11-02', '2026-11-08')->getVariants()[1]->getClickSessions());
+        $this->assertSame('menu', $stats->getPhotoTestStats(StubResponses::ACCOUNT_TOKEN, StubResponses::PHOTO_TEST_ID, '2026-11-02', '2026-11-08')->getSurfaces()[0]->getSurface());
     }
 
     public function testTheSuccessStubEchoesTheChannelMetricAndView(): void
@@ -128,6 +130,7 @@ class StubClientsTest extends TestCase
         yield 'item daily' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getItemDaily($request, 'dish')];
         yield 'conversion' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getConversion($request)];
         yield 'retention' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getRetention($request)];
+        yield 'photo test stats' => [fn (AnalyticsClient $client, StatsRequestDTO $request) => $client->stats()->getPhotoTestStats(StubResponses::ACCOUNT_TOKEN, StubResponses::PHOTO_TEST_ID, '2026-11-02', '2026-11-08')];
     }
 
     /**

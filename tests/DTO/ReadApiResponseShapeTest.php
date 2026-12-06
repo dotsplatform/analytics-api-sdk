@@ -19,6 +19,7 @@ use Dotsplatform\AnalyticsApi\Clients\Stubs\StubResponses;
 use Dotsplatform\AnalyticsApi\DTO\Conversion\ConversionDTO;
 use Dotsplatform\AnalyticsApi\DTO\Funnel\FunnelDTO;
 use Dotsplatform\AnalyticsApi\DTO\Heatmap\HeatmapDTO;
+use Dotsplatform\AnalyticsApi\DTO\PhotoTests\PhotoTestStatsDTO;
 use Dotsplatform\AnalyticsApi\DTO\Requests\StatsRequestDTO;
 use Dotsplatform\AnalyticsApi\DTO\Retention\RetentionDTO;
 use Dotsplatform\AnalyticsApi\DTO\Sources\SourcesDTO;
@@ -162,6 +163,42 @@ class ReadApiResponseShapeTest extends TestCase
 
             return ConversionDTO::fromResponse($response);
         }, 'values.extra_orders'];
+
+        yield 'photo test variant impression sessions as a string' => [static function (): PhotoTestStatsDTO {
+            $response = StubResponses::photoTestStats();
+            $response['variants'] = [[
+                'variantId' => StubResponses::PHOTO_VARIANT_A,
+                'impressions' => 1200,
+                'impressionSessions' => '300',
+                'clicks' => 90,
+                'clickSessions' => 70,
+                'addToCart' => 30,
+                'addSessions' => 25,
+            ]];
+
+            return PhotoTestStatsDTO::fromResponse($response);
+        }, 'impressionSessions'];
+
+        yield 'photo test without items' => [static function (): PhotoTestStatsDTO {
+            $response = StubResponses::photoTestStats();
+            unset($response['items']);
+
+            return PhotoTestStatsDTO::fromResponse($response);
+        }, 'items'];
+
+        yield 'photo test without surfaces' => [static function (): PhotoTestStatsDTO {
+            $response = StubResponses::photoTestStats();
+            unset($response['surfaces']);
+
+            return PhotoTestStatsDTO::fromResponse($response);
+        }, 'surfaces'];
+
+        yield 'photo test surface without a name' => [static function (): PhotoTestStatsDTO {
+            $response = StubResponses::photoTestStats();
+            $response['surfaces'] = [['variantId' => StubResponses::PHOTO_VARIANT_A, 'surface' => null, 'impressions' => 1, 'impressionSessions' => 1]];
+
+            return PhotoTestStatsDTO::fromResponse($response);
+        }, 'surface'];
     }
 
     /**

@@ -34,6 +34,16 @@ final class StubResponses
 
     public const int DEFAULT_LIMIT = 50;
 
+    public const string PHOTO_TEST_ID = '0193a1b2-0000-7000-8000-0000000000a1';
+
+    public const string PHOTO_VARIANT_A = '0193a1b2-0000-7000-8000-00000000000a';
+
+    public const string PHOTO_VARIANT_B = '0193a1b2-0000-7000-8000-00000000000b';
+
+    public const string PHOTO_TEST_ITEM_1 = '0193a1b2-0000-7000-8000-000000000101';
+
+    public const string PHOTO_TEST_ITEM_2 = '0193a1b2-0000-7000-8000-000000000102';
+
     private const int HOURS_IN_DAY = 24;
 
     private const int DAYS_IN_WEEK = 7;
@@ -532,6 +542,50 @@ final class StubResponses
         }
 
         return round($count / $base, 4);
+    }
+
+    /**
+     * A photo A/B test (DEV-19095) with the current photo (A) and a new one (B): B is opened and added more often.
+     * Two items, both variants, impressions on the menu and in search. Ids are the stub tokens above.
+     *
+     * @return array<string, mixed>
+     */
+    public static function photoTestStats(): array
+    {
+        return [
+            'variants' => [
+                [
+                    'variantId' => self::PHOTO_VARIANT_A,
+                    'impressions' => 1200,
+                    'impressionSessions' => 300,
+                    'clicks' => 90,
+                    'clickSessions' => 70,
+                    'addToCart' => 30,
+                    'addSessions' => 25,
+                ],
+                [
+                    'variantId' => self::PHOTO_VARIANT_B,
+                    'impressions' => 1150,
+                    'impressionSessions' => 290,
+                    'clicks' => 120,
+                    'clickSessions' => 95,
+                    'addToCart' => 41,
+                    'addSessions' => 33,
+                ],
+            ],
+            'items' => [
+                ['itemId' => self::PHOTO_TEST_ITEM_1, 'variantId' => self::PHOTO_VARIANT_A, 'impressions' => 700, 'clicks' => 50, 'addToCart' => 18],
+                ['itemId' => self::PHOTO_TEST_ITEM_1, 'variantId' => self::PHOTO_VARIANT_B, 'impressions' => 680, 'clicks' => 72, 'addToCart' => 25],
+                ['itemId' => self::PHOTO_TEST_ITEM_2, 'variantId' => self::PHOTO_VARIANT_A, 'impressions' => 500, 'clicks' => 40, 'addToCart' => 12],
+                ['itemId' => self::PHOTO_TEST_ITEM_2, 'variantId' => self::PHOTO_VARIANT_B, 'impressions' => 470, 'clicks' => 48, 'addToCart' => 16],
+            ],
+            'surfaces' => [
+                ['variantId' => self::PHOTO_VARIANT_A, 'surface' => 'menu', 'impressions' => 1000, 'impressionSessions' => 280],
+                ['variantId' => self::PHOTO_VARIANT_A, 'surface' => 'search', 'impressions' => 200, 'impressionSessions' => 60],
+                ['variantId' => self::PHOTO_VARIANT_B, 'surface' => 'menu', 'impressions' => 950, 'impressionSessions' => 270],
+                ['variantId' => self::PHOTO_VARIANT_B, 'surface' => 'search', 'impressions' => 200, 'impressionSessions' => 58],
+            ],
+        ];
     }
 
     /**
