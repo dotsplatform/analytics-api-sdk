@@ -42,8 +42,8 @@ adds `getAccounts()` and `getTopCategories()`, and item names and categories. Up
 `$account->token` to `forAccount()` and read `getFilters()->getAccountToken()` instead of `getAccountId()`.
 
 **v2.11** (DEV-19095, not tagged yet) adds `getPhotoTestStats($account, $testId, $from, $to)`: one photo A/B test —
-impressions, clicks and adds to cart with their sessions per variant, and the same events per item and variant
-and impressions per variant and surface via `getSurfaces()` (GET `photo-tests/{test}/stats?from=&to=`). Orders per variant are counted in livesite.
+impressions, clicks and adds to cart with their session-days per variant (distinct sessions per Kyiv day, summed over the period), and the same events per item and variant
+and impressions per variant and surface via `getSurfaces()` (GET `photo-tests/{test}/stats?date_from=&date_to=`). Orders per variant are counted in livesite.
 
 **v2.10** adds `getSidebarMenuClicks()`: taps on the website sidebar menu items per item, over the period and on
 its last day (the livesite «Бічне меню» builder shows both).

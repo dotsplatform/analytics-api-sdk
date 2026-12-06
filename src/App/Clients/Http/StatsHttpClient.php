@@ -274,7 +274,7 @@ class StatsHttpClient implements StatsClient
         }
 
         $path = $this->transport->buildPath(self::PHOTO_TEST_STATS_URL_TEMPLATE, strtolower($account), strtolower($testId));
-        $response = $this->transport->getJson($path, ['from' => $from, 'to' => $to]);
+        $response = $this->transport->getJson($path, ['date_from' => $from, 'date_to' => $to]);
 
         return PhotoTestStatsDTO::fromResponse($response);
     }

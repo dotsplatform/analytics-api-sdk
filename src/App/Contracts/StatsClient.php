@@ -176,8 +176,9 @@ interface StatsClient
 
     /**
      * GET photo-tests/{test}/stats (DEV-19095): one photo A/B test of one account — impressions, clicks and adds to
-     * cart with their sessions per variant, and per item and variant. $account = livesite account token (not "all"),
-     * $testId = livesite photo test token (uuid), $from / $to = Kyiv days (Y-m-d, both included, at most 366 days).
+     * cart with their session-days per variant, and per item and variant. $account = livesite account token (not "all"),
+     * $testId = livesite photo test token (uuid), $from / $to = Kyiv days (Y-m-d, both included, at most 366 days),
+     * sent as the date_from / date_to query parameters like every other Read API endpoint.
      *
      * @throws InvalidArgumentException when $testId is not a uuid
      */

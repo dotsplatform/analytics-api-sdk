@@ -6,7 +6,7 @@ declare(strict_types=1);
  * Description of PhotoTestStatsDTO.php
  *
  * GET photo-tests/{test}/stats (DEV-19095): one photo A/B test over a period — impressions, clicks and adds to cart
- * with their sessions per variant, the same events per item and variant, and impressions per variant and surface
+ * with their session-days per variant, the same events per item and variant, and impressions per variant and surface
  * (plan v3). Variants, items and surfaces without events in the period are not listed. Orders are not here: livesite counts them from order_photo_test_assignments.
  *
  * @copyright Copyright (c) DOTSPLATFORM, LLC

@@ -583,7 +583,7 @@ class StatsHttpClientTest extends HttpClientTestCase
         $stats = $this->makeClient()->stats()->getPhotoTestStats(StubResponses::ACCOUNT_TOKEN, strtoupper(StubResponses::PHOTO_TEST_ID), '2026-11-02', '2026-11-08');
 
         $this->assertLastRequest('GET', self::ACCOUNT_PATH.'photo-tests/'.StubResponses::PHOTO_TEST_ID.'/stats');
-        $this->assertSame(['from' => '2026-11-02', 'to' => '2026-11-08'], $this->getLastRequestQuery());
+        $this->assertSame(['date_from' => '2026-11-02', 'date_to' => '2026-11-08'], $this->getLastRequestQuery());
         $this->assertFalse($stats->isEmpty());
         $this->assertCount(2, $stats->getVariants());
         $this->assertSame(StubResponses::PHOTO_VARIANT_A, $stats->getVariants()[0]->getVariantId());

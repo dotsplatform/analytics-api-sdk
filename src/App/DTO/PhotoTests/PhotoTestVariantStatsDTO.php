@@ -6,7 +6,8 @@ declare(strict_types=1);
  * Description of PhotoTestVariantStatsDTO.php
  *
  * One variant of a photo A/B test (DEV-19095) over the period: item card impressions, clicks (item opened) and adds
- * to cart, each with the sessions that had them. Sessions are summed per day (a session rarely crosses midnight).
+ * to cart, each with the session-days that had them. The *Sessions values are session-days, not sessions: distinct
+ * sessions are counted per Kyiv day and summed over the period, so a session that crosses Kyiv midnight counts twice.
  *
  * @copyright Copyright (c) DOTSPLATFORM, LLC
  * @author    Yehor Herasymchuk <yehor@dotsplatform.com>
@@ -63,7 +64,7 @@ class PhotoTestVariantStatsDTO extends DTO
     }
 
     /**
-     * Sessions that saw at least one card of the test with this variant (the exposed sessions).
+     * Session-days that saw at least one card of the test with this variant (distinct sessions per Kyiv day, summed).
      */
     public function getImpressionSessions(): int
     {

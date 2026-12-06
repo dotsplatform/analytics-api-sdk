@@ -7,7 +7,7 @@ declare(strict_types=1);
  *
  * Impressions of one photo A/B test variant on one surface (DEV-19095 plan v3) over the period: menu, popular,
  * search, recommendations, cart, item_page or other. The surfaces of a variant add up to its impressions; their
- * sessions do not (one session can see the item on several surfaces).
+ * session-days do not (one session can see the item on several surfaces).
  *
  * @copyright Copyright (c) DOTSPLATFORM, LLC
  * @author    Yehor Herasymchuk <yehor@dotsplatform.com>
